@@ -1,0 +1,26 @@
+name: Test VPS Connection
+
+"on":
+  push:
+    branches:
+      - main
+
+jobs:
+  test-vps:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test connection to VPS
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            echo "================================"
+            echo "Hello World from CI/CD!"
+            echo "GitHub successfully connected to VPS"
+            echo "Hostname: $(hostname)"
+            echo "User: $(whoami)"
+            echo "Date: $(date)"
+            echo "================================"
